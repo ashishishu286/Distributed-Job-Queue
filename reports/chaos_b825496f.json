@@ -1,0 +1,115 @@
+{
+  "meta": {
+    "run_id": "b825496f",
+    "date": "2026-12-19 17:45",
+    "jobs": 10000,
+    "workers": 6,
+    "lease": 5,
+    "seed": 42,
+    "elapsed": 415.49239444732666
+  },
+  "chaos": {
+    "worker_kills": 71,
+    "worker_freezes": 30,
+    "coord_hangs": 0,
+    "coord_unexpected_exits": 0,
+    "hang_dumps": [],
+    "coord_kills": 3,
+    "logs": {
+      "stale_reports_rejected": 22,
+      "worker_self_crashes": 399,
+      "report_gave_up": 9,
+      "lease_reclaims": 476
+    },
+    "submit_failures": 357,
+    "recovered_after_failure": 3,
+    "resubmit_ok": 493,
+    "conflict_ok": 91
+  },
+  "audit": {
+    "lost_acked_missing_from_db": [],
+    "lost_never_acked": [],
+    "lost_not_terminal": [],
+    "unexpected_rows_in_db": [],
+    "db_rows": 10000,
+    "unique_keys_submitted": 10000,
+    "duplicate_job_rows": 0,
+    "resubmit_id_mismatch": 0,
+    "conflict_not_rejected": 0,
+    "status_counts": {
+      "completed": 9300,
+      "dead": 700
+    },
+    "dead_by_kind": {
+      "fail": 700
+    },
+    "expected_dead": 700,
+    "unexpected_dead": [],
+    "wrong_final_state": [],
+    "tmp_orphans_from_killed_writers": 0,
+    "completed_without_effect_record": [],
+    "jobs_reexecuted": 29,
+    "extra_executions": 29,
+    "stale_executions_fenced": 29,
+    "outbox_expected": 1800,
+    "outbox_present": 1800,
+    "outbox_missing_or_corrupt": [],
+    "outbox_stray_files": [],
+    "latency": {
+      "p50": 205.30982422828674,
+      "p95": 329.46692657470703,
+      "p99": 356.3665552139282,
+      "max": 401.27902030944824,
+      "mean": 192.1385867175492
+    },
+    "max_lease_version": 6,
+    "jobs_with_lease_expiry": 474
+  },
+  "checks": [
+    {
+      "name": "No lost jobs (acked, then missing from DB)",
+      "passed": true,
+      "detail": "0 lost"
+    },
+    {
+      "name": "No lost jobs (never acknowledged after retries)",
+      "passed": true,
+      "detail": "0 gave up"
+    },
+    {
+      "name": "Every job reached a terminal state",
+      "passed": true,
+      "detail": "0 still pending/running"
+    },
+    {
+      "name": "One job row per idempotency key",
+      "passed": true,
+      "detail": "10000 rows for 10000 keys"
+    },
+    {
+      "name": "Re-submits return the original job id",
+      "passed": true,
+      "detail": "0 mismatches"
+    },
+    {
+      "name": "Changed payload under a used key is rejected (409)",
+      "passed": true,
+      "detail": "0 accepted"
+    },
+    {
+      "name": "Only deliberately failing jobs went dead",
+      "passed": true,
+      "detail": "0 unexpected dead, 0 wrong state"
+    },
+    {
+      "name": "Every completed job has its winning execution recorded",
+      "passed": true,
+      "detail": "0 missing"
+    },
+    {
+      "name": "Outbox: exactly one valid file per completed email job",
+      "passed": true,
+      "detail": "1800/1800 present, 0 bad, 0 stray"
+    }
+  ]
+}

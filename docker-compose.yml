@@ -1,0 +1,34 @@
+services:
+  coordinator:
+    build: .
+    container_name: taskqueue-coordinator
+    command: uvicorn app.coordinator:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data:z
+    environment:
+      - DATA_DIR=/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+  worker:
+    build: .
+    command: python -m app.worker
+    deploy:
+      replicas: 3
+    volumes:
+      - ./data:/app/data:z
+    environment:
+      - DATA_DIR=/app/data
+      - COORDINATOR_URL=http://coordinator:8000
+      - POLL_INTERVAL=0.5
+    depends_on:
+      coordinator:
+        condition: service_healthy
+    restart: unless-stopped

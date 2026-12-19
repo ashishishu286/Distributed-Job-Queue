@@ -1,0 +1,11 @@
+data/
+chaos_runs/
+reports/
+tests/
+scripts/
+.idea/
+.git/
+.pytest_cache/
+__pycache__/
+*.pyc
+.venv/
